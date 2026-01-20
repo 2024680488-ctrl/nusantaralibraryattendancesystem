@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-attachment: fixed; }
+        .header-banner { width: 100%; height: 180px; background: #FFDBE5; display: flex; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .header-banner img { height: 100%; object-fit: contain; }
+        .container { width: 95%; max-width: 1100px; background: rgba(255, 219, 229, 0.95); padding: 30px; border-radius: 20px; margin-top: 30px; backdrop-filter: blur(10px); }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #b34b81; color: white; }
+        .btn-logout { background: #e74c3c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block; margin-top: 20px; }
+        .ai-insight { background: white; padding: 15px; border-radius: 12px; border-left: 5px solid #b34b81; text-align: left; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="header-banner"><img src="{{ url_for('static', filename='admin-banner.png') }}"></div>
+    <div class="container">
+        <h2 style="color: #b34b81; text-align: center;">Admin Control Panel</h2>
+        <div class="ai-insight"><strong>🤖 AI Insight:</strong> <em>"{{ rec }}"</em></div>
+        <p>Logged in as: <strong>{{ name }}</strong> | Total Logs: {{ total }}</p>
+        <table>
+            <tr><th>No</th><th>Name</th><th>Role</th><th>Info</th><th>Time</th><th>Action</th></tr>
+            {% for row in logs %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[4] }}</td><td>{{ row[5] }}</td>
+                <td>
+                    <a href="/edit/{{ row[0] }}" style="color: blue;">Edit</a> | 
+                    <a href="/delete/{{ row[0] }}" style="color: red;" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+
+    <audio id="myAudio" loop><source src="{{ url_for('static', filename='12_dancing_princess.mp3') }}" type="audio/mpeg"></audio>
+    <script>
+        var audio = document.getElementById('myAudio');
+        if (localStorage.getItem('audioTime')) audio.currentTime = parseFloat(localStorage.getItem('audioTime'));
+        audio.play().catch(() => { document.addEventListener('click', () => audio.play(), {once: true}); });
+        setInterval(() => { if (!audio.paused) localStorage.setItem('audioTime', audio.currentTime); }, 100);
+    </script>
+</body>
+</html>

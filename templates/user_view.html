@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nusantara Library - Welcome</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        .banner-container { 
+            width: 100%; 
+            height: 180px;
+            background-color: #FFDBE5;
+            overflow: hidden;
+            text-align: center; 
+            margin-bottom: 30px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .banner-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+            display: block; 
+        }
+        
+        .card { 
+            background: rgba(255, 219, 229, 0.95); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+            max-width: 500px; 
+            width: 90%;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .ai-rec {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 5px solid #b34b81; 
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: #b34b81; 
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #8e3a66;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner-container">
+        <img src="{{ url_for('static', filename='banner.png') }}" alt="Nusantara Library Banner" class="banner-img">
+    </div>
+
+    <div class="card">
+        <h1 style="color: #b34b81; margin-top: 0;">Welcome :D !!!!</h1>
+        <p style="font-size: 1.1em; color: #444;">Halo <strong>{{ name }}</strong>, you have logged in as <strong>{{ role }}</strong>.</p>
+        <p style="color: #555;">Collection Access: <span style="color: #b34b81; font-weight: bold;">{{ collection }}</span></p>
+
+        <div class="ai-rec">
+            <strong style="color: #b34b81;">🤖 AI Recommendation for {{ collection }} Collection:</strong><br>
+            <p style="font-style: italic; color: #555; margin-top: 10px;">"{{ rec }}"</p>
+        </div>
+
+        <a href="/logout" class="btn">Log Out</a>
+    </div>
+
+    <audio id="myAudio" loop>
+        <source src="{{ url_for('static', filename='12_dancing_princess.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <script>
+        var audio = document.getElementById('myAudio');
+
+        // 1. Ambil masa tersimpan (Float untuk ketepatan)
+        var savedTime = localStorage.getItem('audioTime');
+        if (savedTime) {
+            audio.currentTime = parseFloat(savedTime);
+        }
+
+        // 2. Mainkan secara automatik sebaik sahaja login
+        // Jika user dah klik di Login Page, lagu akan automatik sambung di sini
+        var playPromise = audio.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {
+                document.addEventListener('click', function() {
+                    audio.play();
+                }, { once: true });
+            });
+        }
+
+        // 3. Simpan masa lagu setiap 100ms untuk peralihan lancar
+        setInterval(function() {
+            if (!audio.paused) {
+                localStorage.setItem('audioTime', audio.currentTime);
+            }
+        }, 100);
+    </script>
+</body>
+</html>
